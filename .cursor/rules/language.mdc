@@ -1,0 +1,51 @@
+---
+alwaysApply: true
+---
+
+# Language Rules
+
+## Code and Comments
+
+- **ALWAYS** use English for all code, comments, and documentation
+- Variable names, function names, class names must be in English
+- Comments and documentation strings must be in English
+- Error messages in code should be in English
+- Console logs and debug messages must be in English
+
+## User-Facing Content
+
+- The application supports both Vietnamese and English languages
+- UI text, labels, and user-facing messages can be in Vietnamese or English
+- Translation files should be maintained for both languages
+- User interface should support language switching between Vietnamese and English
+
+## Examples
+
+### Correct Code:
+
+```typescript
+// Calculate total price including tax
+function calculateTotalPrice(items: Item[]): number {
+  const subtotal = items.reduce((sum, item) => sum + item.price, 0);
+  const tax = subtotal * 0.1; // 10% tax rate
+  return subtotal + tax;
+}
+```
+
+### Incorrect Code (DO NOT USE):
+
+```typescript
+// Tính tổng giá bao gồm thuế
+function tinhTongGia(items: Item[]): number {
+  const tongPhu = items.reduce((sum, item) => sum + item.price, 0);
+  const thue = tongPhu * 0.1; // Tỷ lệ thuế 10%
+  return tongPhu + thue;
+}
+```
+
+## Best Practices
+
+- Use clear, descriptive English names for all code elements
+- Write comments in English to explain complex logic
+- Keep user-facing translations separate from code logic
+- Maintain consistency in English terminology throughout the codebase

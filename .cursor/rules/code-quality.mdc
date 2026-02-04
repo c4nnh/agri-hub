@@ -1,0 +1,122 @@
+---
+alwaysApply: true
+---
+
+# Code Quality Requirements
+
+## Pre-Commit Checks
+
+**ALWAYS** run these checks before committing code:
+
+1. **TypeScript Type Checking**
+   ```bash
+   # Server
+   cd apps/server && npm run tsc
+   
+   # Web
+   cd apps/web && npm run tsc
+   ```
+
+2. **ESLint**
+   ```bash
+   # Server
+   cd apps/server && npm run lint
+   
+   # Web
+   cd apps/web && npm run lint
+   ```
+
+3. **Remove Unused Imports**
+   - Use IDE features or ESLint auto-fix to remove unused imports
+   - Check import statements in all files
+
+4. **Remove Unused Variables**
+   - Fix TypeScript errors like `TS6133: 'variable' is declared but its value is never read`
+   - Remove or prefix with underscore if intentionally unused: `_unusedVariable`
+
+## Code Quality Rules
+
+### Unused Imports
+- **NEVER** commit code with unused imports
+- Remove all unused imports before committing
+- Use ESLint auto-fix: `npm run lint -- --fix`
+
+### Unused Variables
+- **NEVER** commit code with unused variables
+- Remove unused variables or prefix with `_` if intentionally unused
+- Example: `const _unusedParam = ...` for intentionally unused parameters
+
+### Type Errors
+- **NEVER** commit code with TypeScript type errors
+- Fix all type errors before committing
+- Use `any` only when absolutely necessary and add `// eslint-disable-next-line @typescript-eslint/no-explicit-any`
+
+### ESLint Errors
+- **NEVER** commit code with ESLint errors
+- Fix all ESLint errors before committing
+- Use `npm run lint -- --fix` to auto-fix fixable issues
+
+## Automated Checks
+
+Before completing any task, verify:
+
+```bash
+# Check TypeScript
+npm run tsc
+
+# Check ESLint
+npm run lint
+
+# Check for unused imports/variables
+# (ESLint should catch these)
+```
+
+## Common Issues to Fix
+
+### Unused Imports
+```typescript
+// BAD
+import { useState, useEffect } from "react";
+// useEffect is unused
+
+// GOOD
+import { useState } from "react";
+```
+
+### Unused Variables
+```typescript
+// BAD
+const data = fetchData();
+// data is never used
+
+// GOOD - Remove if unused
+// OR prefix with _ if intentionally unused
+const _data = fetchData();
+```
+
+### Type Errors
+```typescript
+// BAD
+function process(data: any) { ... }
+
+// GOOD
+function process(data: UserData) { ... }
+```
+
+## Fix Priority Order
+
+1. **Type Errors** - Must fix immediately
+2. **ESLint Errors** - Must fix before committing
+3. **Unused Imports** - Clean up before committing
+4. **Unused Variables** - Remove or prefix with `_`
+
+## Acceptance Criteria
+
+Before marking a task as complete:
+
+- [ ] All TypeScript type errors fixed
+- [ ] All ESLint errors fixed
+- [ ] No unused imports
+- [ ] No unused variables (or prefixed with `_`)
+- [ ] `npm run tsc` passes without errors
+- [ ] `npm run lint` passes without errors

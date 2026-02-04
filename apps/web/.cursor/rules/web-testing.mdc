@@ -1,0 +1,107 @@
+---
+alwaysApply: true
+---
+
+# Web Testing Requirements
+
+## Testing Frameworks
+
+- **Unit Tests**: Vitest with React Testing Library
+- **Integration Tests**: Playwright
+
+## Coverage Requirements
+
+- **100% line coverage** must be achieved for all unit tests
+- Files that cannot achieve 100% coverage must be excluded in `vitest.config.ts`
+- Coverage is measured using Vitest's coverage collection
+
+## Coverage Ignore List
+
+Files that cannot be covered 100% should be excluded in `vitest.config.ts`:
+
+```typescript
+exclude: [
+  "node_modules/",
+  "src/test/",
+  "**/*.d.ts",
+  "**/*.config.*",
+  "**/mockData",
+  "**/__mocks__/**",
+  "**/*.spec.ts",
+  "**/*.spec.tsx",
+  "**/main.tsx",
+  "**/sentry.instrument.ts",
+  "**/vite-env.d.ts",
+  "**/app.tsx", // App routing, tested via integration tests
+  "**/api/**", // API clients, tested via integration tests
+]
+```
+
+**Common files to ignore:**
+- `main.tsx` - Application bootstrap, not testable via unit tests
+- `app.tsx` - App routing, tested via integration tests
+- `sentry.instrument.ts` - Sentry initialization, not testable via unit tests
+- `api/**` - API client functions, tested via integration tests
+- `*.config.*` - Configuration files
+
+## Test Structure
+
+### Unit Tests
+- Location: `src/test/unit/**/*.spec.{ts,tsx}`
+- Test individual components, hooks, and stores in isolation
+- Use React Testing Library for component testing
+- Mock external dependencies (API calls, router, etc.)
+
+### Integration Tests
+- Location: `src/test/integration/**/*.spec.ts`
+- Test user flows end-to-end using Playwright
+- Test across multiple browsers (Chromium, Firefox, WebKit)
+- Mock API responses when needed
+
+## Test Quality Requirements
+
+- **All tests MUST pass** - Ensure all test cases pass before considering the task complete
+- **Fix failing tests** - If a test fails, investigate and fix the test setup, mock data, or test assertions
+- **DO NOT modify component code** - The component logic is already correct, only write tests
+- **ONLY write tests** - If tests fail, fix the tests, not the components
+- **Verify 100% coverage** - Run `npm run test:coverage` and verify coverage report shows 100% for all covered files
+- **Add to ignore list** - If a file cannot achieve 100% coverage, add it to the ignore list with a comment explaining why
+
+## Running Tests
+
+### Unit Tests
+```bash
+npm test              # Run once
+npm run test:watch    # Watch mode
+npm run test:coverage # With coverage report
+npm run test:ui       # UI mode
+```
+
+### Integration Tests
+```bash
+npm run test:integration           # Run all integration tests
+npm run test:integration:ui         # Run with UI
+npm run test:integration:debug      # Debug mode
+```
+
+## Best Practices
+
+1. **Isolation**: Each test should be independent and not rely on other tests
+2. **Cleanup**: Always clean up state in `beforeEach`/`afterEach` hooks
+3. **Fixtures**: Use mock fixtures for consistent test data
+4. **Coverage**: Aim for high test coverage, especially for business logic
+5. **Naming**: Use descriptive test names that explain what is being tested
+6. **Accessibility**: Use `getByRole`, `getByLabelText` instead of `getByTestId` when possible
+7. **Mocking**: Mock external dependencies (API, router, localStorage) appropriately
+
+## Acceptance Criteria for Tests
+
+- [ ] 100% line coverage achieved for all covered files
+- [ ] Files that cannot be covered are added to ignore list with explanation
+- [ ] All unit tests pass
+- [ ] All integration tests pass
+- [ ] Tests follow established patterns
+- [ ] Tests cover success and error scenarios
+- [ ] Mock data fixtures created for test cases
+- [ ] No component code modifications made
+- [ ] Coverage report reviewed and verified

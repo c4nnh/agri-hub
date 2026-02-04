@@ -1,0 +1,51 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "globalSetup": "<rootDir>/test/e2e-configs/e2e-setup.ts",
+  "globalTeardown": "<rootDir>/test/e2e-configs/e2e-teardown.ts",
+  "setupFiles": ["<rootDir>/test/e2e-configs/global.ts"],
+  "testMatch": ["<rootDir>/src/**/test/e2e/**/*.e2e-spec.ts"],
+  "moduleNameMapper": {
+    "^~/(.*)$": "<rootDir>/src/$1"
+  },
+  "slowTestThreshold": 15000,
+  "modulePathIgnorePatterns": ["<rootDir>/dist/"],
+  "collectCoverage": true,
+  "coverageDirectory": "<rootDir>/test/coverage/e2e",
+  "coverageReporters": ["text", "lcov"],
+  "collectCoverageFrom": [
+    "src/**/*.service.ts",
+    "src/**/*.controller.ts",
+    "!src/**/*.spec.ts",
+    "!src/**/*.e2e-spec.ts",
+    "!src/**/test/**",
+    "!src/**/__mocks__/**",
+    "!src/**/index.ts",
+    "!src/main.ts",
+    "!src/sentry.instrument.ts",
+    "!src/**/*.module.ts",
+    "!src/**/*.dto.ts",
+    "!src/**/*.response.ts",
+    "!src/**/*.config.ts",
+    "!src/**/*.guard.ts",
+    "!src/**/*.decorator.ts",
+    "!src/**/*.filter.ts",
+    "!src/**/*.interceptor.ts",
+    "!src/**/*.middleware.ts"
+  ],
+  "coverageThreshold": {
+    "global": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "maxWorkers": 1,
+  "workerIdleMemoryLimit": "500MB",
+  "logHeapUsage": true
+}

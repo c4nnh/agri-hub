@@ -1,0 +1,207 @@
+---
+alwaysApply: true
+---
+
+# Coding Standards and Best Practices
+
+## Common Rules (Web, Server, Mobile)
+
+### TypeScript
+
+- **NEVER** use `any` type - always use proper types
+- **ALWAYS** use `type` instead of `interface` for type definitions
+- Always check TypeScript compilation before committing
+- Always run linting before committing
+- Always remove unused imports
+- Always remove unused variables to avoid TypeScript errors (e.g., `error TS6133: 'filter' is declared but its value is never read`)
+
+### Function Parameters
+
+- If a function has more than 2 parameters, use an object parameter instead
+- Define a type for the parameter object
+- Example:
+
+```typescript
+// Good
+type CreateUserParams = {
+  name: string;
+  email: string;
+  age: number;
+  role: string;
+};
+
+function createUser(params: CreateUserParams) {
+  // implementation
+}
+
+// Bad
+function createUser(name: string, email: string, age: number, role: string) {
+  // implementation
+}
+```
+
+## Server-Specific Rules
+
+### Testing
+
+- **MUST** have comprehensive e2e tests for all API endpoints
+- Test all success and error scenarios
+- Test authentication and authorization when applicable
+
+### Naming Conventions
+
+- Query parameter classes: Use `Query` suffix
+  - Example: `GetUsersQuery`, `SearchProductsQuery`
+- Request body classes: Use `Dto` suffix
+  - Example: `CreateUserDto`, `UpdateProductDto`
+
+### File Organization
+
+- If a module has multiple controllers, place them in a `controllers/` folder
+- If a module has multiple services, place them in a `services/` folder
+- If a module has multiple DTOs, place them in a `dto/` folder
+- Apply the same pattern for other file types (entities, repositories, etc.)
+
+### Example Structure:
+
+```
+module-name/
+  ├── controllers/
+  │   ├── module-name.controller.ts
+  │   └── module-name-admin.controller.ts
+  ├── services/
+  │   ├── module-name.service.ts
+  │   └── module-name-helper.service.ts
+  ├── dto/
+  │   ├── create-module-name.dto.ts
+  │   └── update-module-name.dto.ts
+  └── module-name.module.ts
+```
+
+## Web-Specific Rules
+
+### Component Definition
+
+- **ALWAYS** use function declarations for components, **NEVER** use arrow functions
+- **ALWAYS** use function declarations for regular functions, **NEVER** use arrow functions
+
+### Correct Examples:
+
+```typescript
+// Component
+function UserProfile({ name, email }: UserProfileProps) {
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    // logic
+  }
+
+  return (
+    <div>
+      <h1>{name}</h1>
+      <p>{email}</p>
+    </div>
+  );
+}
+
+// Regular function
+function calculateTotal(items: Item[]): number {
+  return items.reduce((sum, item) => sum + item.price, 0);
+}
+```
+
+### Incorrect Examples (DO NOT USE):
+
+```typescript
+// Arrow function component - WRONG
+const UserProfile = ({ name, email }: UserProfileProps) => {
+  return <div>...</div>;
+};
+
+// Arrow function - WRONG
+const calculateTotal = (items: Item[]) => {
+  return items.reduce((sum, item) => sum + item.price, 0);
+};
+```
+
+### Separation of Concerns
+
+- **ALWAYS** separate UI from business logic
+- Create custom hooks for business logic
+- Hook naming convention: `use[Action][Entity]`
+  - Examples: `useCreateSaleCall`, `useUpdateProduct`, `useDeleteOrder`
+- Keep components focused on rendering
+- Move data fetching, state management, and business logic to hooks
+
+### Component Structure
+
+- If a component becomes large or complex, break it down into smaller sub-components
+- Each component should have a single responsibility
+- Extract reusable parts into separate components
+- Keep component files focused and maintainable
+
+### Example Structure:
+
+```typescript
+// hooks/useCreateSaleCall.ts
+function useCreateSaleCall() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function createSaleCall(data: CreateSaleCallDto) {
+    // business logic here
+  }
+
+  return { createSaleCall, loading, error };
+}
+
+// components/SaleCallForm.tsx
+function SaleCallForm() {
+  const { createSaleCall, loading, error } = useCreateSaleCall();
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    createSaleCall(formData);
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      {/* UI here */}
+    </form>
+  );
+}
+```
+
+## Best Practices
+
+- Always run TypeScript type checking before committing
+- Always run linting before committing
+- Remove unused imports regularly
+- Remove unused variables regularly to prevent TypeScript errors
+- Keep functions focused and single-purpose
+- Use meaningful names for types, functions, and variables
+- Follow the established patterns in the codebase
+
+## Code Quality Checks
+
+**ALWAYS** verify before committing:
+
+1. **TypeScript Type Checking**
+   - Run `npm run tsc` or `npx tsc --noEmit` to check for type errors
+   - Fix all type errors before committing
+   - Avoid using `any` type - use proper types or `unknown` when necessary
+
+2. **ESLint**
+   - Run `npm run lint` to check for linting errors
+   - Fix all ESLint errors before committing
+   - Use `npm run lint -- --fix` to auto-fix fixable issues
+
+3. **Unused Imports**
+   - Remove all unused imports before committing
+   - Use IDE features or ESLint auto-fix to remove unused imports
+
+4. **Unused Variables**
+   - Remove unused variables or prefix with `_` if intentionally unused
+   - Fix TypeScript errors like `TS6133: 'variable' is declared but its value is never read`
+   - Example: `const _unusedParam = ...` for intentionally unused parameters
+
+See `.cursor/rules/code-quality.mdc` for detailed code quality requirements.

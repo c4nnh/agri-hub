@@ -1,0 +1,149 @@
+---
+alwaysApply: true
+---
+
+# Cursor Rules - Coding Standards
+
+## 1. Code Base Understanding
+
+- **ALWAYS** read and analyze the existing codebase before making changes
+- Understand and strictly follow the project's:
+  - Coding style and conventions
+  - Code structure and architecture patterns
+  - Naming conventions (variables, functions, classes, files)
+  - Import/export patterns
+- Match the tone and style of existing code
+- When in doubt, reference similar existing implementations
+
+## 2. Code Quality Checks
+
+- **ALWAYS** ensure code passes ESLint without errors or warnings
+- **ALWAYS** ensure TypeScript compilation succeeds with no errors
+- Use proper TypeScript types - avoid `any` unless absolutely necessary
+- Fix all linting issues before considering the task complete
+- Run type checking: `tsc --noEmit` or equivalent
+
+## 3. E2E Testing (Server-side)
+
+- **ALWAYS** create or refactor E2E tests for every server feature/endpoint
+- E2E tests should cover:
+  - Happy path scenarios
+  - Error cases and edge cases
+  - Authentication/authorization flows
+  - Input validation
+- Follow existing E2E test patterns in the project
+- Ensure tests are independent and can run in any order
+- Name tests descriptively to explain what they verify
+
+## 4. Scalable & Maintainable Code
+
+- **NO HARD CODING** - use configuration, environment variables, or constants
+- Write code with extensibility in mind:
+  - Use design patterns appropriately (Factory, Strategy, etc.)
+  - Keep functions/methods focused and single-purpose
+  - Use dependency injection where applicable
+  - Make code easy to modify without breaking existing functionality
+- Follow SOLID principles
+- Consider future requirements and how code can adapt
+- Add meaningful comments for complex logic
+- Use descriptive variable/function names that explain intent
+
+## 5. Documentation with Diagrams
+
+For **every API endpoint** created or modified:
+
+### Sequence Diagrams
+
+- Create in: `diagrams/sequences/{feature}/{endpoint}/`
+- Example: `diagrams/sequences/auth/login/login-flow.mmd`
+- Should show:
+  - Request flow from client to server
+  - Service layer interactions
+  - Database queries
+  - External API calls
+  - Response flow back to client
+
+### Flow Diagrams
+
+- Create in: `diagrams/flows/{feature}/{endpoint}/`
+- Example: `diagrams/flows/auth/login/login-logic.mmd`
+- Should show:
+  - Decision points and conditionals
+  - Error handling paths
+  - Data transformation steps
+  - Business logic flow
+
+**Use Mermaid syntax for all diagrams**
+
+Example structure:
+
+```
+diagrams/
+├── sequences/
+│   └── auth/
+│       ├── login/
+│       │   └── login-sequence.mmd
+│       └── register/
+│           └── register-sequence.mmd
+└── flows/
+    └── auth/
+        ├── login/
+        │   └── login-flow.mmd
+        └── register/
+            └── register-flow.mmd
+```
+
+## 6. Component Size Management (Web/Mobile)
+
+- **Component size limit**: Maximum 500 lines
+- **If component exceeds 500 lines OR has complex logic:**
+  - Extract logical sections into smaller sub-components
+  - Separate business logic into custom hooks (React)
+  - Move utility functions to separate files
+  - Consider component composition patterns
+
+### Refactoring Guidelines:
+
+- Each component should have a single, clear responsibility
+- Extract reusable UI elements into separate components
+- Use composition over inheritance
+- Keep component tree shallow but organized
+
+**Example refactoring:**
+
+```
+// Before: UserDashboard.tsx (800 lines)
+
+// After:
+UserDashboard.tsx (150 lines)
+├── components/
+│   ├── UserProfile.tsx
+│   ├── ActivityFeed.tsx
+│   ├── StatisticsPanel.tsx
+│   └── NotificationsList.tsx
+└── hooks/
+    └── useDashboardData.ts
+```
+
+## Checklist Before Completing Any Task
+
+- [ ] Code follows existing style and conventions
+- [ ] ESLint passes with no warnings
+- [ ] TypeScript compiles with no errors
+- [ ] E2E tests created/updated (for server features)
+- [ ] No hard-coded values
+- [ ] Code is scalable and maintainable
+- [ ] Sequence diagram created (for API endpoints)
+- [ ] Flow diagram created (for API endpoints)
+- [ ] Components under 500 lines (web/mobile)
+- [ ] Complex logic extracted to smaller units
+
+## Priority Order
+
+When conflicts arise, follow this priority:
+
+1. Code quality (ESLint/TypeScript)
+2. Testing coverage
+3. Documentation (diagrams)
+4. Maintainability and scalability
+5. Component size and structure

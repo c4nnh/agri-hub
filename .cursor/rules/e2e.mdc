@@ -1,0 +1,98 @@
+---
+alwaysApply: true
+---
+
+# E2E Test Requirements
+
+## Coverage Requirements
+
+- **100% line coverage** must be achieved for all E2E tests
+- All code paths in controllers and services must be tested
+- All branches in service logic must be covered
+- Coverage is measured using Jest's coverage collection
+- Files that cannot achieve 100% coverage must be added to the ignore list in `jest-e2e.json`
+
+## Coverage Ignore List
+
+Files that cannot be covered 100% should be added to `collectCoverageFrom` exclude patterns in `jest-e2e.json`:
+
+```json
+{
+  "collectCoverageFrom": [
+    "src/**/*.service.ts",
+    "!src/**/*.spec.ts",
+    "!src/**/*.e2e-spec.ts",
+    "!src/**/test/**",
+    "!src/**/__mocks__/**",
+    "!src/**/index.ts",
+    "!src/main.ts",
+    "!src/sentry.instrument.ts",
+    "!src/**/*.module.ts",
+    "!src/**/*.dto.ts",
+    "!src/**/*.response.ts",
+    "!src/**/*.config.ts"
+  ]
+}
+```
+
+**Common files to ignore:**
+- `main.ts` - Application bootstrap, not testable via E2E
+- `sentry.instrument.ts` - Sentry initialization, not testable via E2E
+- `*.module.ts` - NestJS module definitions, not testable via E2E
+- `*.dto.ts` - Data Transfer Objects, tested via validation
+- `*.response.ts` - Response type definitions, not executable code
+- `*.config.ts` - Configuration files, tested via integration
+
+## Mock Data Requirements
+
+- Create comprehensive mock data fixtures in `__mocks__/fixtures/` to cover all test cases
+- Mock data should include:
+ - Valid entities with different states and configurations
+ - Related entities needed for operations
+ - Edge cases (invalid data, boundary values, null/undefined, empty arrays, etc.)
+- Use existing fixture patterns from `companies.fixure.ts` and `users.fixture.ts`
+- Ensure mock data covers all branches in service logic
+
+## Test Quality Requirements
+
+- **All tests MUST pass** - Ensure all test cases pass before considering the task complete
+- **Fix failing tests** - If a test fails, investigate and fix the test setup, mock data, or test assertions
+- **DO NOT modify API code** - The API logic is already correct, only write E2E tests
+- **ONLY write E2E tests** - If tests fail, fix the tests, not the API
+- **Verify 100% coverage** - Run `npm run test:e2e` and verify coverage report shows 100% for all covered files
+- **Add to ignore list** - If a file cannot achieve 100% coverage, add it to the ignore list with a comment explaining why
+
+## Test Structure
+
+- Follow the pattern from `companies` module E2E tests
+- Test all endpoints for each controller
+- Test authentication (401) scenarios
+- Test authorization (403) scenarios
+- Test success scenarios
+- Test error scenarios (404, 400, validation errors, etc.)
+- Test query parameters (pagination, filters, search, etc.)
+
+## Coverage Verification
+
+After writing E2E tests, verify coverage:
+
+```bash
+npm run test:e2e
+```
+
+Check the coverage report:
+- All covered files should show **100% line coverage**
+- If a file shows less than 100%, either:
+  1. Add more test cases to cover missing lines
+  2. Add the file to the ignore list if it cannot be covered (with explanation)
+
+## Acceptance Criteria for E2E Tests
+
+- [ ] 100% line coverage achieved for all covered files
+- [ ] Files that cannot be covered are added to ignore list with explanation
+- [ ] All tests follow the companies module pattern
+- [ ] Tests cover authentication, authorization, success, and error scenarios
+- [ ] Comprehensive mock data fixtures created for all test cases
+- [ ] All tests pass in CI/CD pipeline
+- [ ] No API code modifications made
+- [ ] Coverage report reviewed and verified

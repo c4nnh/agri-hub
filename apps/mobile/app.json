@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "agri-hub",
+    "slug": "agri-hub",
+    "scheme": "agri-hub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.agrihub.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "agri-hub",
+          "project": "mobile"
+        }
+      ]
+    ],
+    "extra": {
+      "sentryDsn": "${EXPO_PUBLIC_SENTRY_DSN}"
+    }
+  }
+}

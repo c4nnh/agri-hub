@@ -1,0 +1,12 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+/generated/prisma
+
+# Test coverage
+coverage
+test/coverage
+
+# Test database
+test/e2e-configs/.test.env

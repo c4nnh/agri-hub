@@ -1,0 +1,131 @@
+---
+alwaysApply: true
+---
+
+# Mobile Testing Requirements
+
+## Testing Frameworks
+
+- **Unit Tests**: Jest with React Native Testing Library
+- **E2E Tests**: Detox
+
+## Coverage Requirements
+
+- **100% line coverage** must be achieved for all unit tests
+- Files that cannot achieve 100% coverage must be excluded in `jest.config.js`
+- Coverage is measured using Jest's coverage collection
+
+## Coverage Ignore List
+
+Files that cannot be covered 100% should be excluded in `jest.config.js`:
+
+```javascript
+collectCoverageFrom: [
+  "src/**/*.{ts,tsx}",
+  "!src/**/*.spec.ts",
+  "!src/**/*.spec.tsx",
+  "!src/app/**", // App routing, tested via E2E tests
+  "!src/api/**", // API clients, tested via E2E tests
+  "!src/sentry.instrument.ts", // Sentry initialization
+]
+```
+
+**Common files to ignore:**
+- `app/**` - App routing, tested via E2E tests
+- `api/**` - API client functions, tested via E2E tests
+- `sentry.instrument.ts` - Sentry initialization, not testable via unit tests
+- `*.config.*` - Configuration files
+
+## Test Structure
+
+### Unit Tests
+- Location: `src/test/unit/**/*.spec.{ts,tsx}`
+- Test individual components, hooks, and stores in isolation
+- Use React Native Testing Library for component testing
+- Mock external dependencies (API calls, AsyncStorage, router, etc.)
+
+### E2E Tests
+- Location: `e2e/**/*.e2e.ts`
+- Test user flows end-to-end using Detox
+- Test on iOS Simulator and Android Emulator
+- Mock API responses when needed
+
+## Test Quality Requirements
+
+- **All tests MUST pass** - Ensure all test cases pass before considering the task complete
+- **Fix failing tests** - If a test fails, investigate and fix the test setup, mock data, or test assertions
+- **DO NOT modify component code** - The component logic is already correct, only write tests
+- **ONLY write tests** - If tests fail, fix the tests, not the components
+- **Verify 100% coverage** - Run `npm run test:coverage` and verify coverage report shows 100% for all covered files
+
+## Mocking Guidelines
+
+### AsyncStorage
+- Use `@react-native-async-storage/async-storage/jest/async-storage-mock` for AsyncStorage mocks
+
+### Expo Router
+- Mock `expo-router` with jest mocks for navigation functions
+
+### Expo Localization
+- Mock `expo-localization` to return consistent timezone and locale values
+
+### API Calls
+- Mock API functions using `jest.mock()` before importing the module
+
+## Example Test Patterns
+
+### Testing Zustand Stores
+```typescript
+import { useAuthStore } from "~/stores/auth.store";
+
+describe("auth.store", () => {
+  beforeEach(() => {
+    useAuthStore.getState().logout();
+  });
+
+  it("should update state correctly", () => {
+    useAuthStore.getState().login(user, token, refreshToken);
+    const state = useAuthStore.getState();
+    expect(state.isAuthenticated).toBe(true);
+  });
+});
+```
+
+### Testing React Native Components
+```typescript
+import { render, screen, fireEvent } from "@testing-library/react-native";
+
+describe("MyComponent", () => {
+  it("should handle user input", () => {
+    const { getByPlaceholderText } = render(<MyComponent />);
+    const input = getByPlaceholderText("Enter text");
+    fireEvent.changeText(input, "test");
+    expect(input.props.value).toBe("test");
+  });
+});
+```
+
+### Testing React Query Hooks
+```typescript
+import { renderHook, waitFor } from "@testing-library/react-native";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+function createWrapper() {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return ({ children }) => (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  );
+}
+
+describe("useLogin", () => {
+  it("should call API correctly", async () => {
+    const { result } = renderHook(() => useLogin(), {
+      wrapper: createWrapper(),
+    });
+    result.current.mutate({ username: "test", password: "pass" });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+  });
+});
+```

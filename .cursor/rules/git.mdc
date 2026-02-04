@@ -1,0 +1,60 @@
+---
+alwaysApply: true
+---
+
+# Git Workflow Rules
+
+## Branch Naming Convention
+
+### Feature Branches
+
+- Use `feat/` prefix for new features
+- Format: `feat/[Ticket ID]-[Short description]`
+- Example: `feat/ABC-123-add-user-authentication`
+
+### Bug Fix Branches
+
+- Use `fix/` prefix for bug fixes
+- Format: `fix/[Ticket ID]-[Short description]`
+- Example: `fix/ABC-456-resolve-login-error`
+
+### Branch Naming Guidelines
+
+- Ticket ID should be uppercase (e.g., ABC-123, TICKET-456)
+- Short description should be in kebab-case (lowercase with hyphens)
+- Keep descriptions concise but descriptive
+- Avoid special characters except hyphens
+
+## Pull Request Title Convention
+
+### Feature PRs
+
+- Format: `feat(Ticket ID): short description`
+- Example: `feat(ABC-123): add user authentication`
+
+### Bug Fix PRs
+
+- Format: `fix(Ticket ID): short description`
+- Example: `fix(ABC-456): resolve login error`
+
+### PR Title Guidelines
+
+- Always include ticket ID in parentheses
+- Use lowercase for description
+- Keep it concise and descriptive
+- Match the branch description but can be slightly different for clarity
+
+## Base Branch
+
+- **ALWAYS** create pull requests from `production` branch
+- Never use `main`, `master`, or `develop` as base branch
+- When creating a new branch, always branch from `production`
+- When creating a PR, always set base branch to `production`
+
+## Protected Branches
+
+- **NEVER** push directly to `main` branch
+- **NEVER** push directly to `production` branch
+- These branches are protected and should only be updated through pull requests
+- Always create feature or fix branches for any changes
+- Use pull requests to merge changes into protected branches

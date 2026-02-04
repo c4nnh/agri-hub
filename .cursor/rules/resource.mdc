@@ -1,0 +1,81 @@
+---
+alwaysApply: true
+---
+
+# Resource Management Rules
+
+## Project Resources
+
+### Issue Tracking
+
+- **Platform**: Linear
+- **Team ID**: EM
+- Use Linear for all ticket management and issue tracking
+- Always create tickets in Linear when issues are described in chat
+- Always assign tickets to team "EM" when creating new tickets
+- **Language**: Always use English for ticket titles, descriptions, and comments
+
+### Version Control
+
+- **Platform**: GitHub
+- **Repository**: enterprise-management
+- **Main Branch**: production
+- All pull requests must be based from `production` branch
+
+## Workflow for Issue Resolution
+
+When an issue is described in chat, follow this workflow:
+
+### Step 1: Create Linear Ticket
+
+- Create a ticket in Linear with:
+  - Clear and descriptive title (**in English**)
+  - Complete description (**in English**) including:
+    - Problem statement
+    - Expected behavior
+    - Current behavior (if applicable)
+    - Steps to reproduce (if applicable)
+    - Acceptance criteria
+    - Any relevant context or screenshots
+  - **Team**: Always assign to team "EM"
+  - **Language**: All ticket content must be in English
+- Assign appropriate label and priority if needed
+- Get the ticket ID for use in branch naming and PR title
+
+### Step 2: Analyze and Investigate
+
+- Review the issue thoroughly
+- Check existing codebase for related code
+- Identify root cause (for bugs) or implementation approach (for features)
+- Verify if similar issues or features already exist
+
+### Step 3: Implement Solution
+
+- Create a branch following naming convention:
+  - `feat/[Ticket ID]-[Short description]` for features
+  - `fix/[Ticket ID]-[Short description]` for bug fixes
+- Implement the solution
+- Write tests if applicable
+- Ensure code follows project standards and passes linting
+
+### Step 4: Create Pull Request
+
+- Create PR from the feature/fix branch to `production` branch
+- PR title format:
+  - `feat(Ticket ID): short description` for features
+  - `fix(Ticket ID): short description` for bug fixes
+- Include in PR description:
+  - Link to Linear ticket
+  - Summary of changes
+  - Testing instructions
+  - Screenshots (if UI changes)
+  - Any breaking changes or migration steps
+
+## Best Practices
+
+- Always link Linear tickets in PR descriptions
+- Keep ticket descriptions up-to-date with implementation progress
+- Update ticket status in Linear when PR is created/merged
+- Use ticket ID consistently across branch names and PR titles
+- Ensure all code changes are related to the ticket being worked on
+- Always use English when creating or updating Linear tickets (titles, descriptions, comments)
